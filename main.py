@@ -2,6 +2,11 @@
 items = []
 descontos = []
 carrinho = []
+codes = [
+    "XPO1P",
+    "XSO2Y",
+    "QLOU9",
+]
 
 class Item :
     def __init__(self, id, value, name, type_item = "physical"):
@@ -10,6 +15,17 @@ class Item :
         self.name = name
         self.type_item = type_item
 
+
+def digital_discount():
+    # Todos os produtos digitais tem um desconto de 10%
+    for item in carrinho:
+        item.value = item.value - item.value/10
+
+def cupon_code(code):
+    if code in codes:
+        for item in carrinho:
+            item.value = max(item.value-10, 0)
+ 
 
 def list_itens():
     for item in items:
@@ -40,13 +56,34 @@ def list_car():
         print(f"id: {item.id} | name: {item.name} | valor: R$ {item.value} | tipo: {item.type_item}")
     return
 
+
+
+def apple_cupons():
+    print("Escolha um cupon: ")
+    print("1 - Desconto de cupons digitais")
+    print("2 - Cupon de fifilado")
+    print("3 - Não quero cupon")
+    op = int(input())
+    match op:
+        case 1:
+            digital_discount()
+        case 2:
+            cupon = input("Insira cupon: ")
+            cupon_code(cupon)
+        case 3:
+            return
+        case _:
+            return
+
+
+
 def close_car():
     total = 0;
     for item in carrinho:
         total += item.value
     
     print(f"SUbtotal: R$ {total}")
-    print("Aplicar cupons: ")
+    apple_cupons()
     print("Pagar")
     carrinho.clear()
     return
