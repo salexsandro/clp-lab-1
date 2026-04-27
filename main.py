@@ -1,3 +1,4 @@
+import random
 
 items = []
 descontos = []
@@ -25,9 +26,12 @@ def cupon_code(code):
     if code in codes:
         for item in carrinho:
             item.value = max(item.value-10, 0)
+    return
  
 
 def list_itens():
+    print("========================")
+    print("Listagem dos itens")
     for item in items:
         print(f"id: {item.id} | name: {item.name} | valor: R$ {item.value} | tipo: {item.type_item}")
     return
@@ -58,7 +62,7 @@ def list_car():
 
 
 
-def apple_cupons():
+def apply_cupons():
     print("Escolha um cupon: ")
     print("1 - Desconto de cupons digitais")
     print("2 - Cupon de fifilado")
@@ -75,16 +79,19 @@ def apple_cupons():
         case _:
             return
 
-
-
 def close_car():
-    total = 0;
+    apply_cupons()
+    total = 0
+    frete = 0
     for item in carrinho:
         total += item.value
-    
-    print(f"SUbtotal: R$ {total}")
-    apple_cupons()
-    print("Pagar")
+        if item.type_item == "physical":
+            frete +=  random.randrange(0, 100)
+    print("\n")
+    print("=========================================")
+    print(f"Subtotal: R$ {total}")
+    print(f"Frete: R$ {frete}")
+    print(f"Total: R$ {total + frete}")
     carrinho.clear()
     return
 
@@ -95,7 +102,8 @@ def start() :
         print("2 - Fechar carrinho")
         print("3 - Inserir Item")
         print("4 - Listar carrinho")
-        print("5 - Sair")
+        print("5 - Listar Itens")
+        print("6 - Sair")
         op = int(input())
 
         match op:
@@ -119,6 +127,8 @@ def start() :
             case 4:
                 list_car()
             case 5:
+                list_itens()
+            case 6:
                 return
             case _:
                 print("Escolha um estado válido")
